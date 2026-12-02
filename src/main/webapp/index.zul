@@ -1,0 +1,35 @@
+<?page title="Natación - Nadadores"?>
+<zk>
+    <style src="/css/estilos.css"/>
+
+    <window title="Nadadores" border="normal" width="800px" sclass="ventana"
+            viewModel="@id('vm') @init('com.practica.natacion.ui.NadadoresViewModel')">
+
+        <hlayout sclass="formulario">
+            <textbox placeholder="Nombre" value="@bind(vm.nombre)" maxlength="60" constraint="no empty: El nombre es obligatorio"/>
+            <textbox placeholder="Apellido" value="@bind(vm.apellido)" maxlength="80" constraint="no empty: El apellido es obligatorio"/>
+            <intbox placeholder="Año nac." value="@bind(vm.anioNacimiento)" width="90px"/>
+            <textbox placeholder="Club" value="@bind(vm.club)" maxlength="80"/>
+            <button label="Añadir" onClick="@command('agregar')"/>
+        </hlayout>
+
+        <listbox model="@load(vm.nadadores)" emptyMessage="Todavía no hay nadadores" height="350px">
+            <listhead>
+                <listheader label="Nombre"/>
+                <listheader label="Apellido"/>
+                <listheader label="Año"/>
+                <listheader label="Club"/>
+            </listhead>
+            <template name="model">
+                <listitem>
+                    <listcell label="@load(each.nombre)"/>
+                    <listcell label="@load(each.apellido)"/>
+                    <listcell label="@load(each.anioNacimiento)"/>
+                    <listcell label="@load(each.club)"/>
+                </listitem>
+            </template>
+        </listbox>
+    </window>
+
+    <!-- EJERCICIO (Paso 4): usa jQuery para resaltar la fila nueva al añadir un nadador -->
+</zk>
