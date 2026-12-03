@@ -58,6 +58,15 @@ public class NadadorDao {
             em.close();
         }
     }
+    
+    public void actualizar(){
+        
+    }
+            
+    public void eliminar() {
+
+    }
+
 
     public Nadador actualizar(Nadador nadador) {
         EntityManager em = JpaUtil.crearEntityManager();
