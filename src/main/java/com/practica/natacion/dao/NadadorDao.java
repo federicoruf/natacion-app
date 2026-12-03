@@ -6,7 +6,9 @@ import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
 import java.util.List;
 
-/** Acceso a datos de Nadador con JPA/Hibernate. */
+/**
+ * Acceso a datos de Nadador con JPA/Hibernate.
+ */
 public class NadadorDao {
 
     public List<Nadador> listar() {
@@ -54,6 +56,48 @@ public class NadadorDao {
             throw e;
         } finally {
             em.close();
+        }
+    }
+
+    public Nadador actualizar(Nadador nadador) {
+        EntityManager em = JpaUtil.crearEntityManager();
+        EntityTransaction tx = em.getTransaction();
+        try {
+            tx.begin();
+            Nadador actualizado = em.merge(nadador);
+            tx.commit();
+            return actualizado;
+        } catch (RuntimeException e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            em.close();
+        }
+    }
+
+    public boolean eliminar(Long id) {
+        EntityManager em = JpaUtil.crearEntityManager();
+        EntityTransaction tx = em.getTransaction();
+        try {
+            tx.begin();
+            Nadador nadador = em.find(Nadador.class, id);
+            if (nadador == null) {
+                tx.rollback();
+                return false;
+            }
+            em.remove(nadador);
+            tx.commit();
+            return true;
+        } catch (RuntimeException e) {
+            if (tx.isActive()) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            em.close();
+
         }
     }
 
