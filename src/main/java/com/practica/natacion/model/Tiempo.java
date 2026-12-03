@@ -75,4 +75,13 @@ public class Tiempo {
     public void setPrueba(Prueba prueba) {
         this.prueba = prueba;
     }    
+
+    public Nadador getNadador() {
+        return nadador;
+    }
+
+    public void setNadador(Nadador nadador) {
+        this.nadador = nadador;
+    }
+    
 }
