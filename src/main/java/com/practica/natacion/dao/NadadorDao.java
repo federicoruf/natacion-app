@@ -56,6 +56,15 @@ public class NadadorDao {
             em.close();
         }
     }
+    
+    public void actualizar(){
+        
+    }
+            
+    public void eliminar() {
+
+    }
+
 
     // EJERCICIO (Paso 2): añade actualizar(Nadador) con em.merge(...) y eliminar(Long id).
 }
