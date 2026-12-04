@@ -1,5 +1,6 @@
 package com.practica.natacion.soap;
 
+import com.practica.natacion.dto.ResultadoDto;
 import com.practica.natacion.model.Nadador;
 import jakarta.jws.WebMethod;
 import jakarta.jws.WebParam;
@@ -18,6 +19,7 @@ public interface ResultadosService {
 
     @WebMethod
     int contarNadadores();
-
-    // EJERCICIO (Paso 3): añade "mejorTiempo(prueba)" cuando tengas la entidad Tiempo.
+    
+    @WebMethod
+    ResultadoDto mejorResultado(@WebParam(name = "pruebaId") Long pruebaId);
 }

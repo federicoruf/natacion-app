@@ -1,0 +1,8 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:nat="http://natacion.practica.com/">
+   <soapenv:Body>
+      <nat:mejorResultado>
+         <pruebaId>1</pruebaId>
+      </nat:mejorResultado>
+   </soapenv:Body>
+</soapenv:Envelope>

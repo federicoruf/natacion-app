@@ -1,6 +1,7 @@
 package com.practica.natacion.dao;
 
 import com.practica.natacion.model.Prueba;
+import com.practica.natacion.model.Tiempo;
 import com.practica.natacion.persistence.JpaUtil;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityTransaction;
