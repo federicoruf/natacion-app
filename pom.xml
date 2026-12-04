@@ -76,6 +76,11 @@
             <artifactId>jackson-jakarta-rs-json-provider</artifactId>
             <version>${jackson.version}</version>
         </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.datatype</groupId>
+            <artifactId>jackson-datatype-jsr310</artifactId>
+            <version>${jackson.version}</version>
+        </dependency>
 
         <!-- Interfaz web: ZK (MVVM) -->
         <dependency>
@@ -130,6 +135,8 @@
                 <configuration>
                     <webApp>
                         <contextPath>/</contextPath>
+                        <tempDirectory>${project.build.directory}/jetty-tmp</tempDirectory>
+                        <tempDirectoryPersistent>true</tempDirectoryPersistent>
                     </webApp>
                     <scan>2</scan>
                 </configuration>
