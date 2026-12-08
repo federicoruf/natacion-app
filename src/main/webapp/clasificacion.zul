@@ -27,7 +27,7 @@
                 <listheader label="Tiempo (s)" width="110px"/>
             </listhead>
             <template name="model">
-                <listitem>
+                <listitem sclass="${forEachStatus.index == 0 ? 'primer-puesto' : ''}">
                     <listcell label="${forEachStatus.index + 1}"/>
                     <listcell label="@load(each.nadador.nombre.concat(' ').concat(each.nadador.apellido))"/>
                     <listcell label="@load(each.nadador.club)"/>

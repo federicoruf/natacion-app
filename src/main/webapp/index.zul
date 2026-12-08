@@ -15,7 +15,7 @@
         
         <a href="/clasificacion.zul" label="Ver clasificación →"/>
         
-        <listbox model="@load(vm.nadadores)" emptyMessage="Todavía no hay nadadores" height="350px">
+        <listbox sclass="lista-nadadores" model="@load(vm.nadadores)" emptyMessage="Todavía no hay nadadores" height="350px">
             <listhead>
                 <listheader label="Nombre"/>
                 <listheader label="Apellido"/>

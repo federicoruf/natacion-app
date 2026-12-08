@@ -11,7 +11,9 @@ import org.zkoss.bind.annotation.NotifyChange;
 import org.zkoss.zk.ui.event.Event;
 import org.zkoss.zk.ui.util.Clients;
 
-/** ViewModel (patrón MVVM de ZK) para index.zul */
+/**
+ * ViewModel (patrón MVVM de ZK) para index.zul
+ */
 public class NadadoresViewModel {
 
     private final NadadorDao dao = new NadadorDao();
@@ -42,19 +44,43 @@ public class NadadoresViewModel {
         apellido = null;
         anioNacimiento = null;
         club = null;
+        Clients.evalJavaScript("jq('.lista-nadadores').fadeTo(150, 0.3).fadeTo(300, 1)");
+
     }
 
-    public List<Nadador> getNadadores() { return nadadores; }
+    public List<Nadador> getNadadores() {
+        return nadadores;
+    }
 
-    public String getNombre() { return nombre; }
-    public void setNombre(String nombre) { this.nombre = nombre; }
+    public String getNombre() {
+        return nombre;
+    }
 
-    public String getApellido() { return apellido; }
-    public void setApellido(String apellido) { this.apellido = apellido; }
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
 
-    public Integer getAnioNacimiento() { return anioNacimiento; }
-    public void setAnioNacimiento(Integer anioNacimiento) { this.anioNacimiento = anioNacimiento; }
+    public String getApellido() {
+        return apellido;
+    }
 
-    public String getClub() { return club; }
-    public void setClub(String club) { this.club = club; }
+    public void setApellido(String apellido) {
+        this.apellido = apellido;
+    }
+
+    public Integer getAnioNacimiento() {
+        return anioNacimiento;
+    }
+
+    public void setAnioNacimiento(Integer anioNacimiento) {
+        this.anioNacimiento = anioNacimiento;
+    }
+
+    public String getClub() {
+        return club;
+    }
+
+    public void setClub(String club) {
+        this.club = club;
+    }
 }

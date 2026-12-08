@@ -6,3 +6,8 @@
 .formulario {
     margin-bottom: 12px;
 }
+
+.primer-puesto .z-listcell {
+    background-color: #fff4c2;
+    font-weight: bold;
+}
