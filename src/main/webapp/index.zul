@@ -5,14 +5,16 @@
     <window title="Nadadores" border="normal" width="800px" sclass="ventana"
             viewModel="@id('vm') @init('com.practica.natacion.ui.NadadoresViewModel')">
 
-        <hlayout sclass="formulario">
-            <textbox placeholder="Nombre" value="@bind(vm.nombre)" maxlength="60" constraint="no empty: El nombre es obligatorio"/>
-            <textbox placeholder="Apellido" value="@bind(vm.apellido)" maxlength="80" constraint="no empty: El apellido es obligatorio"/>
+        <vlayout sclass="formulario">
+            <textbox placeholder="Nombre" value="@bind(vm.nombre)" maxlength="60" constraint="/^.{1,60}$/: El nombre es obligatorio (máximo 60 caracteres)"/>
+            <textbox placeholder="Apellido" value="@bind(vm.apellido)" maxlength="80" constraint="/^.{1,80}$/: El nombre es obligatorio (máximo 80 caracteres)"/>
             <intbox placeholder="Año nac." value="@bind(vm.anioNacimiento)" width="90px"/>
             <textbox placeholder="Club" value="@bind(vm.club)" maxlength="80"/>
             <button label="Añadir" onClick="@command('agregar')"/>
-        </hlayout>
-
+        </vlayout>
+        
+        <a href="/clasificacion.zul" label="Ver clasificación →"/>
+        
         <listbox model="@load(vm.nadadores)" emptyMessage="Todavía no hay nadadores" height="350px">
             <listhead>
                 <listheader label="Nombre"/>

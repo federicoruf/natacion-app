@@ -3,8 +3,10 @@ package com.practica.natacion.dao;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.practica.natacion.model.Nadador;
+import jakarta.validation.ConstraintViolationException;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
@@ -22,6 +24,12 @@ class NadadorDaoTest {
 
         Nadador leido = dao.buscarPorId(guardado.getId());
         assertEquals("López", leido.getApellido());
+    }
+
+    @Test
+    void rechazaNadadorSinNombre() {
+        Nadador sinNombre = new Nadador("", "Ruiz", 2009, "CN Almeria");
+        assertThrows(ConstraintViolationException.class, () -> dao.guardar(sinNombre));
     }
 
     // EJERCICIO (Paso 6): añade tests para actualizar y eliminar.

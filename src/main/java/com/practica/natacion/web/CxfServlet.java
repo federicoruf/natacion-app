@@ -7,6 +7,7 @@ import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.practica.natacion.rest.NadadorResource;
 import com.practica.natacion.rest.PruebaResource;
 import com.practica.natacion.rest.TiempoResource;
+import com.practica.natacion.rest.ValidacionExceptionMapper;
 import com.practica.natacion.soap.ResultadosServiceImpl;
 import jakarta.servlet.ServletConfig;
 import jakarta.xml.ws.Endpoint;
@@ -42,6 +43,7 @@ public class CxfServlet extends CXFNonSpringServlet {
         rest.setAddress("/rest");
         rest.setServiceBeans(List.of(new NadadorResource(), new TiempoResource(), new PruebaResource()));
         rest.setProvider(new JacksonJsonProvider(mapper));
+        rest.setProviders(List.of(new JacksonJsonProvider(mapper), new ValidacionExceptionMapper()));
         rest.create();
     }
 }

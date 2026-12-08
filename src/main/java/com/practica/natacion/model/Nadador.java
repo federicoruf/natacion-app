@@ -6,6 +6,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 /**
  * Entidad de ejemplo ya terminada.
@@ -20,8 +22,8 @@ public class Nadador {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    //@NotBlank(message = "El nombre es obligatorio")
-    //@Size(max = 60)
+    @NotBlank(message = "El nombre es obligatorio")
+    @Size(max = 60, message = "El nombre no puede superar 60 caracteres")
     @Column(nullable = false, length = 60)
     private String nombre;
 

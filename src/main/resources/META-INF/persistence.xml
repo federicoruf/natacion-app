@@ -6,8 +6,8 @@
 
     <persistence-unit name="natacionPU" transaction-type="RESOURCE_LOCAL">
         <class>com.practica.natacion.model.Nadador</class>
-        <class>com.com.practica.natacion.model.Prueba</class>        
-        <class>com.com.practica.natacion.model.Tiempo</class>
+        <class>com.practica.natacion.model.Prueba</class>        
+        <class>com.practica.natacion.model.Tiempo</class>
 
         <!-- EJERCICIO (Paso 2): añade aquí Prueba y Tiempo -->
 
@@ -17,7 +17,8 @@
             <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:natacion;DB_CLOSE_DELAY=-1"/>
             <property name="jakarta.persistence.jdbc.user" value="sa"/>
             <property name="jakarta.persistence.jdbc.password" value=""/>
-
+            <property name="jakarta.persistence.validation.mode" value="CALLBACK"/>
+            <property name="jakarta.persistence.sql-load-script-source" value="META-INF/datos.sql"/>
             <!-- Crea las tablas a partir de las entidades -->
             <property name="jakarta.persistence.schema-generation.database.action" value="drop-and-create"/>
 

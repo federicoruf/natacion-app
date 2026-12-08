@@ -1,0 +1,41 @@
+<?page title="Natación - Clasificacion"?>
+<zk xmlns="http://www.zkoss.org/2005/zul"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.zkoss.org/2005/zul http://www.zkoss.org/2005/zul/zul.xsd">
+    <style src="/css/estilos.css"/>
+
+    <window title="Clasificacion" border="normal" width="800px" sclass="ventana"
+            viewModel="@id('vm') @init('com.practica.natacion.ui.ClasificacionViewModel')">
+
+        <hlayout sclass="formulario" valign="middle">
+            Prueba:
+            <combobox model="@load(vm.pruebas)"
+                      selectedItem="@bind(vm.pruebaSeleccionada)"
+                      onSelect="@command('cargarTiempos')"
+                      readonly="true" placeholder="Elige una prueba" width="300px">
+                <template name="model">
+                    <comboitem label="@load(each.estilo)"
+                               description="@load(each.distancia.toString().concat(' m · ').concat(each.categoria))"/>
+                </template>
+            </combobox>
+        </hlayout>
+        <listbox model="@load(vm.tiempos)" emptyMessage="Elige una prueba para ver su clasificación">
+            <listhead>
+                <listheader label="Pos." width="60px"/>
+                <listheader label="Nadador"/>
+                <listheader label="Club"/>
+                <listheader label="Tiempo (s)" width="110px"/>
+            </listhead>
+            <template name="model">
+                <listitem>
+                    <listcell label="${forEachStatus.index + 1}"/>
+                    <listcell label="@load(each.nadador.nombre.concat(' ').concat(each.nadador.apellido))"/>
+                    <listcell label="@load(each.nadador.club)"/>
+                    <listcell label="@load(each.milisegundos / 1000)"/>
+                </listitem>
+            </template>
+        </listbox>
+    </window>
+
+    <!-- EJERCICIO (Paso 4): usa jQuery para resaltar la fila nueva al añadir un nadador -->
+</zk>

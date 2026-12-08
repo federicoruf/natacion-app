@@ -4,8 +4,12 @@ import com.practica.natacion.dao.NadadorDao;
 import com.practica.natacion.model.Nadador;
 import java.util.List;
 import org.zkoss.bind.annotation.Command;
+import org.zkoss.bind.annotation.ContextParam;
+import org.zkoss.bind.annotation.ContextType;
 import org.zkoss.bind.annotation.Init;
 import org.zkoss.bind.annotation.NotifyChange;
+import org.zkoss.zk.ui.event.Event;
+import org.zkoss.zk.ui.util.Clients;
 
 /** ViewModel (patrón MVVM de ZK) para index.zul */
 public class NadadoresViewModel {
@@ -25,9 +29,11 @@ public class NadadoresViewModel {
 
     @Command
     @NotifyChange({"nadadores", "nombre", "apellido", "anioNacimiento", "club"})
-    public void agregar() {
+    public void agregar(@ContextParam(ContextType.TRIGGER_EVENT) Event evento) {
         if (nombre == null || nombre.isBlank() || apellido == null || apellido.isBlank()) {
-            return; // EJERCICIO (Paso 4): muestra un mensaje con Clients.showNotification(...)
+            //envia una orden de Java hacia el navegador
+            Clients.showNotification("Nombre y apellido son obligatorios", "warning", evento.getTarget(), "end_center", 3000);
+            return;
         }
         int anio = anioNacimiento == null ? 0 : anioNacimiento;
         dao.guardar(new Nadador(nombre, apellido, anio, club));
