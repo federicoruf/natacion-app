@@ -58,22 +58,19 @@ public class NadadorDao {
             em.close();
         }
     }
-    
-    public void actualizar(){
-        
-    }
-            
-    public void eliminar() {
 
-    }
-
-
-    public Nadador actualizar(Nadador nadador) {
+    public Nadador actualizar(Long id, Nadador datos) {
         EntityManager em = JpaUtil.crearEntityManager();
         EntityTransaction tx = em.getTransaction();
         try {
             tx.begin();
-            Nadador actualizado = em.merge(nadador);
+             Nadador nadador = em.find(Nadador.class, id);
+            if (nadador == null) {
+                tx.rollback();
+                return null;
+            }
+            datos.setId(id);    
+            Nadador actualizado = em.merge(datos);
             tx.commit();
             return actualizado;
         } catch (RuntimeException e) {

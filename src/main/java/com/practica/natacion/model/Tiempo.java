@@ -33,6 +33,8 @@ public class Tiempo {
     @JoinColumn(name= "nadador_id")
     private Nadador nadador;
     
+    private Integer calle;
+    
     public Tiempo() {
         // Constructor vacío: lo necesitan Hibernate, JAXB (SOAP) y Jackson (REST)
     }
@@ -83,5 +85,12 @@ public class Tiempo {
     public void setNadador(Nadador nadador) {
         this.nadador = nadador;
     }
-    
+
+    public Integer getCalle() {
+        return calle;
+    }
+
+    public void setCalle(Integer calle) {
+        this.calle = calle;
+    }   
 }

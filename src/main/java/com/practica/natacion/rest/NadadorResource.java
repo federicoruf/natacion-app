@@ -49,12 +49,10 @@ public class NadadorResource {
     @PUT
     @Path("/{id}")
     public Response actualizar(@PathParam("id") Long id, Nadador nadador) {
-        Nadador n = dao.buscarPorId(id);
-        if (n == null) {
+        Nadador actualizado = dao.actualizar(id, nadador);
+        if (actualizado == null) {
             return Response.status(Response.Status.NOT_FOUND).build();
         }
-        nadador.setId(id);
-        Nadador actualizado = dao.actualizar(nadador);
         return Response.status(Response.Status.OK).entity(actualizado).build();
     }
 
@@ -62,9 +60,8 @@ public class NadadorResource {
     @Path("/{id}")
     public Response eliminar(@PathParam("id") Long id) {
         if (!dao.eliminar(id)) {
-            return Response.status(Response.Status.NO_CONTENT).build();
+            return Response.status(Response.Status.NOT_FOUND).build();
         }
-        return Response.noContent().build();
-
+        return Response.noContent().build();   // 204
     }
 }
